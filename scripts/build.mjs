@@ -89,7 +89,12 @@ async function render(path, values, stack = []) {
   return html;
 }
 for (const [page, values] of Object.entries({
-  index: {title: 'Pablock', description: 'Pablo Barros — optimization, machine learning, and decisions under uncertainty. Papers, research, experience, and teaching.', page_styles: '', explained_current: ''},
+  index: {
+    title: 'Pablock',
+    description: 'Pablo Barros — optimization, machine learning, and decisions under uncertainty. Explore research, teaching, photos, and updates.',
+    page_styles: ['updates', 'photos', 'places'].map(name => `<link rel="stylesheet" href="assets/css/${name}.css">`).join('\n  '),
+    explained_current: ''
+  },
   research: {title: 'Research, explained | Pablo Barros', description: 'Explore the ideas, applications, and interactive visualizations behind Pablo Barros’s nine research papers in optimization, machine learning, and stochastic programming.', page_styles: '<link rel="stylesheet" href="assets/css/research.css">', explained_current: 'aria-current="page"'}
 })) {
   const output = resolve(root, `${page}.html`);

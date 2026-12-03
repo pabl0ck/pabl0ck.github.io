@@ -1,0 +1,172 @@
+.places-atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: #0a1425;
+}
+
+.places-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.places-map {
+  position: relative;
+  align-self: center;
+  aspect-ratio: 200 / 134;
+  background: radial-gradient(ellipse at center, #15263a 0%, #0a1425 75%);
+}
+
+.places-basemap {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.places-land {
+  fill: #25384a;
+  stroke: #5b7485;
+  stroke-width: .21;
+  stroke-linejoin: round;
+}
+
+.places-water {
+  fill: #101e30;
+}
+
+.places-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  transform: translate(-50%, -8px);
+  cursor: pointer;
+}
+
+.places-pin input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.places-pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0b1728;
+  border: 2px solid #9fe0eb;
+  box-shadow: 0 0 0 3px #0b1728a6;
+}
+
+.places-pin-name {
+  padding: 2px 7px;
+  border: 1px solid #697d91;
+  border-radius: 4px;
+  background-color: #0a1425;
+  color: #e2e8f0;
+  font-size: clamp(.69rem, 1.15vw, .83rem);
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.places-pin input:checked ~ .places-pin-dot {
+  background-color: var(--gold);
+  border-color: #fff0bc;
+  box-shadow: 0 0 0 4px #fbbf2440;
+}
+
+.places-pin input:checked ~ .places-pin-name {
+  border-color: var(--gold);
+  color: #ffe4a0;
+}
+
+.places-pin:hover .places-pin-name,
+.places-pin input:focus-visible ~ .places-pin-name {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.places-stories {
+  min-width: 0;
+  background: #101929;
+  border-inline-start: 1px solid var(--card-border);
+}
+
+.places-atlas:has(input[value="cambridge"]:checked) .places-story:not(#places-cambridge),
+.places-atlas:has(input[value="rio"]:checked) .places-story:not(#places-rio),
+.places-atlas:has(input[value="blagoevgrad"]:checked) .places-story:not(#places-blagoevgrad) {
+  display: none;
+}
+
+.places-story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #080e19;
+}
+
+.places-story-copy {
+  padding: clamp(18px, 2.2vw, 30px);
+}
+
+.places-story-copy h3 {
+  font: 700 1.7rem/1.2 "Inter", sans-serif;
+  margin: 5px 0 10px;
+}
+
+.places-story-copy p {
+  font-size: .93rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.places-story-copy .places-date {
+  color: #9adce7;
+  font: .73rem/1.5 "JetBrains Mono", monospace;
+}
+
+.places-stop {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+}
+
+.places-stop strong {
+  display: block;
+  color: var(--text);
+}
+
+.places-stop a {
+  color: #8be2ed;
+  white-space: normal;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+@media (max-width: 750px) {
+  .places-atlas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .places-stories {
+    border-inline-start: 0;
+    border-top: 1px solid var(--card-border);
+  }
+}

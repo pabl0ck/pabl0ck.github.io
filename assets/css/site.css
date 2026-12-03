@@ -1142,10 +1142,10 @@ section[id] { scroll-margin-top: 90px; }
 .pub-explain:hover { background: #22d3ee16; text-decoration: none !important; }
 .pub-tag { text-transform: none; font-size: .8125rem; overflow-wrap: anywhere; }
 .logo { font-size: .78rem; letter-spacing: .045em; }
-@media (max-width: 1150px) {
+@media (max-width: 1250px) {
   .nav-toggle:not([hidden]) { display: block; }
   .nav-links { display: none; position: absolute; top: 70px; left: 5%; width: 90%; padding: 14px; background: #10172bf5; border: 1px solid #415073; border-radius: 0 0 16px 16px; box-shadow: 0 20px 40px #0007; }
-  .nav-links.is-open { display: flex; flex-wrap: wrap; }
+  .nav-links.is-open { display: flex; flex-wrap: wrap; max-height: calc(100dvh - 70px); overflow-y: auto; }
   .nav-links a { flex: 1 1 145px; padding: 12px; }
   /* With scripting disabled, keep the navigation available. */
   .nav-toggle[hidden] + .nav-links { display: flex; position: static; width: auto; border: 0; background: transparent; padding: 0; overflow-x: auto; flex-wrap: nowrap; }

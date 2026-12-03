@@ -1,0 +1,45 @@
+.update-list {
+  list-style: none;
+  margin-top: 1.7rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.update-list li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.update-list time {
+  color: var(--gold);
+  font: 600 0.82rem/1.5 "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.update-list p {
+  max-width: 76ch;
+  color: var(--silver);
+}
+
+.update-list a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-underline-offset: 0.2em;
+}
+
+.update-list a:hover,
+.update-list a:focus-visible {
+  color: var(--cyan);
+}
+
+@media (max-width: 520px) {
+  .update-list li {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
