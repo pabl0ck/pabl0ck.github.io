@@ -4,6 +4,11 @@
   border-top: 1px solid var(--card-border);
 }
 
+@media (min-width: 900px) {
+  #updates { display: grid; grid-template-columns: 1fr 2.3fr; gap: 40px; align-items: start; }
+  .update-list { margin: 0; }
+}
+
 .update-list li {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);

@@ -90,7 +90,7 @@ async function render(path, values, stack = []) {
 }
 for (const [page, values] of Object.entries({
   index: {
-    title: 'Pablock',
+    title: 'Pablo Barros | Applied Mathematics',
     description: 'Pablo Barros — optimization, machine learning, and decisions under uncertainty. Explore research, teaching, photos, and updates.',
     page_styles: ['updates', 'photos', 'places'].map(name => `<link rel="stylesheet" href="assets/css/${name}.css">`).join('\n  '),
     explained_current: ''

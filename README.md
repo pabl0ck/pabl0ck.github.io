@@ -15,6 +15,10 @@ The site is split into small HTML sections, shared CSS, JavaScript, and one publ
 | Awards | `src/sections/awards.html` |
 | Classes and teaching | `src/sections/classes.html` |
 | Contact information | `src/sections/contact.html` |
+| City coordinates, memories, and visitor tips | `src/sections/places.html` |
+| Globe rendering and camera controls | `assets/js/places.js`, `assets/css/places.css` |
+| Photo captions and gallery viewer | `src/sections/photos.html`, `assets/js/gallery.js` |
+| Nickname story | `src/components/nav.html` |
 | Shared navigation, metadata, footer | `src/components/` |
 | Homepage / explanation-page structure | `src/pages/` |
 | Existing site appearance | `assets/css/site.css` |

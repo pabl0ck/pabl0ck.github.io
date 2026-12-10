@@ -1,13 +1,18 @@
-  <nav aria-label="Main navigation">
+  <nav class="site-nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-icon">
-          <img src="assets/images/favicon.png?v=3" alt="PB logo">
-        </span>
-        <span>pabl0ck.github.io</span>
-      </a>
+      <div class="nav-brand">
+        <a href="index.html" class="nav-home" aria-label="Pablo Barros home">
+          <img src="assets/images/favicon.png?v=3" width="32" height="32" alt="">
+        </a>
+        <details class="handle-note">
+          <summary aria-label="pabl0ck.github.io — the story behind my nickname">pabl0ck<span class="handle-domain">.github.io</span></summary>
+          <div class="handle-story">
+            <p>Sherlock Holmes and Spock inspired my nickname, <strong>pabl0ck</strong>. I first used it on <a href="https://artofproblemsolving.com/community/user/362344">my AoPS profile</a>. Then people started calling me pabl0ck, and it stuck.</p>
+          </div>
+        </details>
+      </div>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menu</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden><span class="menu-glyph" aria-hidden="true"></span>Menu</button>
       <div class="nav-links" id="nav-links">
         <a href="index.html#updates">Updates</a>
         <a href="index.html#research">Research</a>

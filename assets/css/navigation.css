@@ -1,0 +1,153 @@
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #ffffff24;
+  background: #101722f5;
+  color: #f5f0e5;
+  backdrop-filter: blur(14px);
+}
+
+.site-nav .nav-inner {
+  position: relative;
+  width: min(1180px, 92%);
+  min-height: 64px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-brand, .nav-home, .handle-note summary, .site-nav .nav-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-brand { position: relative; gap: 2px; flex-shrink: 0; }
+.nav-home { justify-content: center; width: 40px; min-height: 44px; }
+.nav-home img { display: block; width: 32px; height: 32px; border-radius: 7px; }
+.handle-note summary {
+  min-height: 44px;
+  padding-inline: 4px;
+  list-style: none;
+  font: 600 .88rem/1.4 'JetBrains Mono', monospace;
+  letter-spacing: -.045em;
+  cursor: pointer;
+}
+.handle-note summary::-webkit-details-marker { display: none; }
+.handle-note summary::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border: solid #9be6d4;
+  border-width: 0 1.5px 1.5px 0;
+  margin: -3px 2px 0 8px;
+  transform: rotate(45deg);
+}
+.handle-note[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+.handle-domain { color: #a7b3be; }
+.handle-note summary:hover, .handle-note[open] summary { color: #9be6d4; }
+.handle-story {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1;
+  width: min(320px, 92vw);
+  padding: 18px 20px;
+  border: 1px solid #4c6271;
+  border-radius: 10px;
+  box-shadow: 0 12px 36px #0004;
+  background: #182331;
+  color: #f5f0e5;
+  font: 400 .94rem/1.6 Inter, sans-serif;
+}
+.handle-story p { margin: 0; }
+.handle-story a { color: #9be6d4; text-decoration: underline; text-underline-offset: 3px; }
+.handle-story strong { font-family: 'JetBrains Mono', monospace; font-size: .94em; }
+
+.site-nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0px, .2vw, 4px);
+  font: 500 .84rem/1.4 Inter, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #c7d1d5;
+}
+.site-nav .nav-links a {
+  display: block;
+  border-radius: 5px;
+  padding: 10px clamp(5px, .52vw, 8px);
+  text-decoration: none;
+}
+.site-nav .nav-links a:hover, .site-nav .nav-links [aria-current="page"] {
+  background: #9be6d416;
+  color: #acf2df;
+}
+.site-nav .nav-links .cta {
+  margin-left: 4px;
+  padding-inline: 13px;
+  border: 1px solid #8abbb0;
+  background: transparent;
+  color: #aceddc;
+  box-shadow: none;
+}
+.site-nav .nav-links .cta:hover { background: #9be6d4; color: #101722; }
+.site-nav .nav-toggle { display: none; }
+.site-nav :focus-visible { outline: 2px solid #9be6d4; outline-offset: 2px; }
+
+@media (max-width: 74rem) {
+  .site-nav .nav-toggle:not([hidden]) {
+    display: inline-flex;
+    justify-content: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #50616e;
+    border-radius: 6px;
+    background: transparent;
+    color: #f5f0e5;
+    font: 500 .87rem/1 Inter, sans-serif;
+    cursor: pointer;
+  }
+  .menu-glyph { width: 14px; height: 8px; border-block: 1.5px solid currentColor; }
+  .site-nav .nav-toggle[aria-expanded="true"] { background: #263645; border-color: #9be6d4; }
+  .site-nav .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    width: min(420px, 100%);
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px;
+    border: 1px solid #405361;
+    border-radius: 0 0 8px 8px;
+    background: #182331;
+    box-shadow: 0 16px 30px #0004;
+    font-size: .93rem;
+  }
+  .site-nav .nav-links.is-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .site-nav .nav-links a { padding: 12px; }
+  .site-nav .nav-links .cta { margin: 0; }
+
+  /* All destinations stay available when scripts are disabled. */
+  .site-nav .nav-inner:has(.nav-toggle[hidden]) { flex-wrap: wrap; padding-block: 6px; gap: 0; }
+  .site-nav .nav-toggle[hidden] + .nav-links {
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .site-nav .nav-toggle[hidden] + .nav-links a { flex: none; }
+}

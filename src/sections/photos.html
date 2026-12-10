@@ -35,4 +35,21 @@
       </figcaption>
     </figure>
   </div>
+  <dialog class="photo-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
+    <div class="viewer-controls">
+      <span data-photo-position></span>
+      <button type="button" data-photo-close autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <img class="viewer-image" alt="">
+    <div class="viewer-footer">
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="viewer-title"></h3>
+        <p id="viewer-caption"></p>
+      </div>
+      <div class="viewer-arrows">
+        <button type="button" data-photo-prev aria-label="Previous photo">←</button>
+        <button type="button" data-photo-next aria-label="Next photo">→</button>
+      </div>
+    </div>
+  </dialog>
 </section>
