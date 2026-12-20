@@ -15,23 +15,20 @@
 {{> components/research-map}}
     </header>
     <section class="paper-directory" id="paper-directory" aria-labelledby="directory-title">
-      <h2 id="directory-title">Paper index</h2>
-      <div class="reading-guide">
-        <p><strong>Start with a question.</strong> Explore optimization, machine learning, and decisions under uncertainty. Each paper pairs a mathematical idea with an application you can explore.</p>
-        <p class="guide-note">The visualizations use toy examples. Follow the links to the papers for the precise assumptions and experiments.</p>
-      </div>
-      <div class="research-toolbar" data-filters hidden>
-        <div class="filter-buttons" role="group" aria-label="Filter papers by research area">
-          <button type="button" data-filter="all" aria-pressed="true">All papers <span>9</span></button>
+      <div class="directory-header">
+        <h2 id="directory-title">Paper index</h2>
+        <div class="filter-buttons" role="group" aria-label="Filter papers by research area" data-filters hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All papers</button>
           <button type="button" data-filter="geometry" aria-pressed="false">Geometry &amp; projections</button>
           <button type="button" data-filter="learning" aria-pressed="false">Learning &amp; equilibria</button>
           <button type="button" data-filter="decisions" aria-pressed="false">Decisions over time</button>
         </div>
-        <p class="filter-count" aria-live="polite">Showing all 9 papers</p>
       </div>
+      <p class="filter-count" role="status"></p>
       <nav class="paper-index" aria-label="Jump to a paper">
 {{paper_index}}
       </nav>
+      <p class="guide-note">The interactive examples illustrate each method. See the linked papers for assumptions and experimental results.</p>
     </section>
     <div class="paper-explainers" id="papers">
 {{explainers}}

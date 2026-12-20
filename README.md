@@ -7,7 +7,7 @@ The site is split into small HTML sections, shared CSS, JavaScript, and one publ
 | Change | Edit |
 | --- | --- |
 | Paper titles, authors, links, submission dates, explanations, applications | `content/papers.json` |
-| Profile text and PhD / IMO / incoming Quant cards | `src/sections/hero.html` |
+| Profile text, location, and highlights | `src/sections/hero.html` |
 | Research interests | `src/sections/research.html` |
 | Education | `src/sections/education.html` |
 | Professional experience | `src/sections/experience.html` |

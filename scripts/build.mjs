@@ -71,11 +71,31 @@ function explainers() {
 </article>`;
   }).join('\n');
 }
-const shortNames = ['Halpern iteration', 'P-CRM', '3PM / A3PM', 'Deep centralization', 'FlexGrad', 'Dual dynamic programming', 'Bidirectional SDDP', 'Moving equilibria', 'Regularized SDDP'];
+// Match each index sketch to its paper even when the publication list is reordered.
+const indexEntries = {
+  halpern: ['Halpern iteration', '<circle cx="18" cy="25" r="14"/><circle cx="30" cy="25" r="14"/><path d="M6 5 22 17"/><circle cx="22" cy="17" r="2" fill="currentColor"/>'],
+  pcrm: ['P-CRM', '<circle cx="24" cy="24" r="18" opacity=".5"/><path d="M6 24 33 8.4V39.6ZM6 24H24L33 8.4M24 24 33 39.6"/><circle cx="24" cy="24" r="2" fill="currentColor"/>'],
+  polyhedral: ['3PM / A3PM', '<path d="M5 37Q7 6 40 8M4 26 19 7 40 4M8 14 39 38M23 15 37 20 32 31Z"/>'],
+  'deep-centralization': ['Deep centralization', '<path d="M5 40 19 7 42 31Z"/><path d="M13 23 31 19 24 35ZM22 21 28 27 19 29Z"/>'],
+  flexgrad: ['FlexGrad', '<path d="M4 9Q25 66 44 8" opacity=".5"/><path d="M5 10 37 24 14 30 29 35 23 37"/><circle cx="5" cy="10" r="2" fill="currentColor"/><circle cx="23" cy="37" r="2" fill="currentColor"/>'],
+  ddp: ['Dual dynamic programming', '<path d="M4 7Q21 62 44 10"/><path d="M4 16 23 40M6 35H40M21 41 44 18" opacity=".75"/>'],
+  bsddp: ['Bidirectional SDDP', '<path d="M6 24 21 13 39 5M21 13 39 20M6 24 21 35 39 43M21 35 39 28"/><g fill="currentColor"><circle cx="6" cy="24" r="2"/><circle cx="21" cy="13" r="2"/><circle cx="39" cy="5" r="2"/></g>'],
+  equilibria: ['Moving equilibria', '<path d="M3 23Q13 -6 24 23T45 23"/><path d="M3 32Q13 3 24 32T45 32" stroke-dasharray="3 4"/>'],
+  'regularized-sddp': ['Regularized SDDP', '<rect x="17" y="5" width="17" height="38" fill="currentColor" fill-opacity=".1" stroke-dasharray="3 3"/><path d="M4 8Q19 49 44 20M6 22 22 34 43 29"/><circle cx="22" cy="34" r="2" fill="currentColor"/>']
+};
+
+function indexLink(paper) {
+  const [name, sketch] = indexEntries[paper.id] ?? [paper.topic, ''];
+  return `<a href="#${paper.id}" data-index-category="${paper.category}">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${sketch}</svg>
+    <span><strong>${escape(name)}</strong>${escape(paper.shortTitle)}</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>`;
+}
 const common = {
   publications: publications(),
   explainers: explainers(),
-  paper_index: papers.map((p, i) => `<a href="#${p.id}" data-index-category="${p.category}">${escape(shortNames[i])}</a>`).join('\n')
+  paper_index: papers.map(indexLink).join('\n')
 };
 async function render(path, values, stack = []) {
   if (stack.includes(path)) throw new Error(`Circular HTML include: ${path}`);

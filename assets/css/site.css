@@ -155,6 +155,8 @@ section[id], figure[id] { scroll-margin-top: 84px; }
 .medal { color: var(--gold); margin: 7px 5px 0 0; border-color: #514d40; }
 .medal.silver { color: #d0dbe0; }
 .medal.bronze { color: #e6b894; }
+.medal::after { content: ' ↗'; }
+.medal:hover, .medal:focus-visible { background: #ffffff0c; border-color: currentColor; }
 .classes-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--cyan); }
 .classes-symbol { font-size: 1.2em; }
 .class-email { margin-top: 16px; overflow-wrap: anywhere; }

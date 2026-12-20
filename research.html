@@ -34,7 +34,7 @@
         <details class="handle-note">
           <summary aria-label="pabl0ck.github.io — the story behind my nickname">pabl0ck<span class="handle-domain">.github.io</span></summary>
           <div class="handle-story">
-            <p>Sherlock Holmes and Spock inspired my nickname, <strong>pabl0ck</strong>. I first used it on <a href="https://artofproblemsolving.com/community/user/362344">my AoPS profile</a>. Then people started calling me pabl0ck, and it stuck.</p>
+            <p>Sherlock Holmes and Spock inspired my nickname, <strong>pablock</strong>. I first used it on <a href="https://artofproblemsolving.com/community/user/362344">my AoPS profile</a>. Then people started calling me pablock, and it stuck.</p>
           </div>
         </details>
       </div>
@@ -87,31 +87,64 @@
 
     </header>
     <section class="paper-directory" id="paper-directory" aria-labelledby="directory-title">
-      <h2 id="directory-title">Paper index</h2>
-      <div class="reading-guide">
-        <p><strong>Start with a question.</strong> Explore optimization, machine learning, and decisions under uncertainty. Each paper pairs a mathematical idea with an application you can explore.</p>
-        <p class="guide-note">The visualizations use toy examples. Follow the links to the papers for the precise assumptions and experiments.</p>
-      </div>
-      <div class="research-toolbar" data-filters hidden>
-        <div class="filter-buttons" role="group" aria-label="Filter papers by research area">
-          <button type="button" data-filter="all" aria-pressed="true">All papers <span>9</span></button>
+      <div class="directory-header">
+        <h2 id="directory-title">Paper index</h2>
+        <div class="filter-buttons" role="group" aria-label="Filter papers by research area" data-filters hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All papers</button>
           <button type="button" data-filter="geometry" aria-pressed="false">Geometry &amp; projections</button>
           <button type="button" data-filter="learning" aria-pressed="false">Learning &amp; equilibria</button>
           <button type="button" data-filter="decisions" aria-pressed="false">Decisions over time</button>
         </div>
-        <p class="filter-count" aria-live="polite">Showing all 9 papers</p>
       </div>
+      <p class="filter-count" role="status"></p>
       <nav class="paper-index" aria-label="Jump to a paper">
-<a href="#halpern" data-index-category="geometry">Halpern iteration</a>
-<a href="#pcrm" data-index-category="geometry">P-CRM</a>
-<a href="#polyhedral" data-index-category="geometry">3PM / A3PM</a>
-<a href="#deep-centralization" data-index-category="geometry">Deep centralization</a>
-<a href="#flexgrad" data-index-category="learning">FlexGrad</a>
-<a href="#ddp" data-index-category="decisions">Dual dynamic programming</a>
-<a href="#bsddp" data-index-category="decisions">Bidirectional SDDP</a>
-<a href="#equilibria" data-index-category="learning">Moving equilibria</a>
-<a href="#regularized-sddp" data-index-category="decisions">Regularized SDDP</a>
+<a href="#halpern" data-index-category="geometry">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="25" r="14"/><circle cx="30" cy="25" r="14"/><path d="M6 5 22 17"/><circle cx="22" cy="17" r="2" fill="currentColor"/></svg>
+    <span><strong>Halpern iteration</strong>Finding the closest feasible point</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>
+<a href="#pcrm" data-index-category="geometry">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="18" opacity=".5"/><path d="M6 24 33 8.4V39.6ZM6 24H24L33 8.4M24 24 33 39.6"/><circle cx="24" cy="24" r="2" fill="currentColor"/></svg>
+    <span><strong>P-CRM</strong>Letting geometry combine parallel work</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>
+<a href="#polyhedral" data-index-category="geometry">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 37Q7 6 40 8M4 26 19 7 40 4M8 14 39 38M23 15 37 20 32 31Z"/></svg>
+    <span><strong>3PM / A3PM</strong>Turning curved constraints into useful cuts</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>
+<a href="#deep-centralization" data-index-category="geometry">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 40 19 7 42 31Z"/><path d="M13 23 31 19 24 35ZM22 21 28 27 19 29Z"/></svg>
+    <span><strong>Deep centralization</strong>Designing a better launch point</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>
+<a href="#flexgrad" data-index-category="learning">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9Q25 66 44 8" opacity=".5"/><path d="M5 10 37 24 14 30 29 35 23 37"/><circle cx="5" cy="10" r="2" fill="currentColor"/><circle cx="23" cy="37" r="2" fill="currentColor"/></svg>
+    <span><strong>FlexGrad</strong>Taking advantage of consistent gradients</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>
+<a href="#ddp" data-index-category="decisions">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7Q21 62 44 10"/><path d="M4 16 23 40M6 35H40M21 41 44 18" opacity=".75"/></svg>
+    <span><strong>Dual dynamic programming</strong>Learning the cost of future decisions</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>
+<a href="#bsddp" data-index-category="decisions">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 24 21 13 39 5M21 13 39 20M6 24 21 35 39 43M21 35 39 28"/><g fill="currentColor"><circle cx="6" cy="24" r="2"/><circle cx="21" cy="13" r="2"/><circle cx="39" cy="5" r="2"/></g></svg>
+    <span><strong>Bidirectional SDDP</strong>Using repeated scenarios to refine decisions</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>
+<a href="#equilibria" data-index-category="learning">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 23Q13 -6 24 23T45 23"/><path d="M3 32Q13 3 24 32T45 32" stroke-dasharray="3 4"/></svg>
+    <span><strong>Moving equilibria</strong>Following an equilibrium that keeps moving</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>
+<a href="#regularized-sddp" data-index-category="decisions">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="17" y="5" width="17" height="38" fill="currentColor" fill-opacity=".1" stroke-dasharray="3 3"/><path d="M4 8Q19 49 44 20M6 22 22 34 43 29"/><circle cx="22" cy="34" r="2" fill="currentColor"/></svg>
+    <span><strong>Regularized SDDP</strong>Making early planning steps more stable</span>
+    <span class="index-arrow" aria-hidden="true">↓</span>
+  </a>
       </nav>
+      <p class="guide-note">The interactive examples illustrate each method. See the linked papers for assumptions and experimental results.</p>
     </section>
     <div class="paper-explainers" id="papers">
 <article class="paper-explainer has-playground" id="halpern" data-category="geometry" aria-labelledby="heading-halpern">
