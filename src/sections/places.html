@@ -1,14 +1,14 @@
 <section id="places" aria-labelledby="places-title">
   <div class="section-label">Places</div>
   <h2 class="section-title" id="places-title">Places I’ve spent time.</h2>
-  <p class="section-subtitle" id="places-instructions">Pick a city for a memory and a place to visit.</p>
+  <p class="section-subtitle" id="places-instructions">Pick a city for a photo, a memory, and a place to visit.</p>
 
   <fieldset class="places-atlas" aria-describedby="places-instructions">
     <legend class="places-sr-only">Choose a city on the map</legend>
     <div class="globe-panel">
       <div class="globe-sky">
         <div class="globe-sphere">
-          <img class="globe-poster" src="assets/images/atlantic-globe.webp" alt="Earth seen from above the Atlantic Ocean" width="560" height="560" loading="lazy">
+          <img class="globe-poster" src="assets/images/places-globe.webp" alt="Earth centered on Singapore" width="560" height="560" loading="lazy">
           <canvas class="globe-surface" width="420" height="420" tabindex="0" aria-label="Rotate the globe" aria-describedby="globe-help" hidden></canvas>
           <div class="globe-markers" hidden></div>
         </div>
@@ -18,12 +18,44 @@
         </div>
       </div>
       <div class="places-choices">
-        <label><input type="radio" name="places-city" value="cambridge" data-lat="42.36" data-lon="-71.09" aria-controls="places-cambridge" checked><span>Cambridge</span></label>
-        <label><input type="radio" name="places-city" value="rio" data-lat="-22.91" data-lon="-43.17" aria-controls="places-rio"><span>Rio de Janeiro</span></label>
+        <label><input type="radio" name="places-city" value="teresina" data-lat="-5.09" data-lon="-42.80" aria-controls="places-teresina"><span>Teresina</span></label>
+        <label><input type="radio" name="places-city" value="bucharest" data-lat="44.43" data-lon="26.10" aria-controls="places-bucharest"><span>Bucharest</span></label>
+        <label><input type="radio" name="places-city" value="cusco" data-lat="-13.52" data-lon="-71.98" aria-controls="places-cusco"><span>Cusco</span></label>
         <label><input type="radio" name="places-city" value="blagoevgrad" data-lat="42.01" data-lon="23.09" aria-controls="places-blagoevgrad"><span>Blagoevgrad</span></label>
+        <label><input type="radio" name="places-city" value="rio" data-lat="-22.91" data-lon="-43.17" aria-controls="places-rio"><span>Rio de Janeiro</span></label>
+        <label><input type="radio" name="places-city" value="cambridge" data-lat="42.36" data-lon="-71.09" aria-controls="places-cambridge"><span>Cambridge</span></label>
+        <label><input type="radio" name="places-city" value="palermo" data-lat="38.12" data-lon="13.36" aria-controls="places-palermo"><span>Palermo</span></label>
+        <label><input type="radio" name="places-city" value="singapore" data-lat="1.29" data-lon="103.85" aria-controls="places-singapore" checked><span>Singapore <small>(current)</small></span></label>
       </div>
     </div>
     <div class="places-stories" aria-live="polite">
+      <article class="places-story" id="places-teresina">
+        <img src="assets/images/photos/teresina.jpg" alt="A page from Revista Cidade Verde showing me at 15, wearing and holding my olympiad medals." width="810" height="1440" loading="lazy" decoding="async">
+        <div class="places-story-copy">
+          <p class="places-date"><time datetime="2017-10">October 2017</time> · Brazil</p>
+          <h3>Teresina</h3>
+          <p>I was born in Teresina, and this is where it all started. That’s me at 15 with my medals, a year after winning <a href="https://premiacao.obmep.org.br/2016/verRelatorioPremiadosOuro-PI.do.htm#:~:text=PABLO%20ANDRADE%20CARVALHO%20BARROS">gold at OBMEP</a>. I told <em>Revista Cidade Verde</em> that I didn’t enjoy studying until I entered my first math olympiad.</p>
+          <p class="places-stop"><strong>If you visit</strong> Head to <a href="https://www.google.com/maps/search/?api=1&amp;query=Parque+Ambiental+Encontro+dos+Rios+Teresina+PI+Brazil">Encontro dos Rios</a> at sunset to see the Poti and Parnaíba rivers meet.</p>
+        </div>
+      </article>
+      <article class="places-story" id="places-bucharest">
+        <img src="assets/images/photos/bucharest-rmm.jpg" alt="Our group standing arm in arm in a sunny schoolyard in Bucharest." width="1440" height="810" loading="lazy" decoding="async">
+        <div class="places-story-copy">
+          <p class="places-date"><time datetime="2020-02">February 2020</time> · Romania</p>
+          <h3>Bucharest</h3>
+          <p>I represented Brazil at the 12th Romanian Master of Mathematics (RMM). We had four and a half hours each day for three problems. I earned full marks on the first problem both days and came home with an <a href="https://www.obm.org.br/resultados-romanian-master-of-mathematics/#:~:text=12%C2%AA%20RMM%20(2020)">honourable mention</a>.</p>
+          <p class="places-stop"><strong>If you visit</strong> Walk among the traditional houses at the <a href="https://muzeul-satului.ro/en/ce-pot-vedea/">Dimitrie Gusti Village Museum</a> on the shore of Lake Herăstrău.</p>
+        </div>
+      </article>
+      <article class="places-story" id="places-cusco">
+        <img src="assets/images/photos/cusco-condor-camp.jpg" alt="A group selfie on a tiled terrace surrounded by trees at Condor Camp." width="1440" height="1080" loading="lazy" decoding="async">
+        <div class="places-story-copy">
+          <p class="places-date"><time datetime="2022-08">August 2022</time> · Peru</p>
+          <h3>Cusco</h3>
+          <p>How could we do the most good with our careers? I joined 12 other Brazilian university students in the Peruvian Andes to explore that question at the first <a href="https://condor.camp/en/alumni/">Condor Camp</a>, a workshop on effective altruism.</p>
+          <p class="places-stop"><strong>If you visit</strong> On the walk from Plaza de Armas up to San Blas, try to spot the <a href="https://www.peru.travel/experiences/city-tour-in-cusco-s-historic-center">twelve-angled stone</a>. See if you can count all twelve corners.</p>
+        </div>
+      </article>
       <article class="places-story" id="places-cambridge">
         <img src="assets/images/photos/mit-sloan.jpg" alt="Pablo beside the illuminated MIT Sloan sign" width="1440" height="1080" loading="lazy" decoding="async">
         <div class="places-story-copy">
@@ -51,6 +83,27 @@
           <p class="places-stop"><strong>If you visit</strong> Cross into the old Varosha quarter and explore the galleries in its historic houses. <a href="https://www.tourism.government.bg/en/tourist-destinations/2805/5598">Varosha visitor guide</a></p>
         </div>
       </article>
+      <article class="places-story" id="places-palermo">
+        <img src="assets/images/photos/palermo-siqf.jpg" alt="Dinner with fellow Spring into Quant Finance participants, with a saxophonist in the background." width="1275" height="850" loading="lazy" decoding="async">
+        <div class="places-story-copy">
+          <p class="places-date"><time datetime="2026-04">April 2026</time> · Italy</p>
+          <h3>Palermo</h3>
+          <p>I spent a week just outside Palermo at G-Research’s <a href="https://www.gresearch.com/spring-into-quant-finance-2026-gallery/">Spring into Quant Finance (SIQF)</a> programme. Our workshops covered quantitative research and machine learning. Look closely and you can spot the saxophonist playing behind us at dinner.</p>
+          <p class="places-stop"><strong>If you visit</strong> Look up in the <a href="https://www.visitsicily.info/en/palatine-chapel/">Palatine Chapel</a>. Above the Byzantine mosaics, the carved wooden ceiling looks like a honeycomb.</p>
+        </div>
+      </article>
+      <article class="places-story" id="places-singapore">
+        <img src="assets/images/photos/singapore.jpg" alt="A selfie on a tree-lined street in Singapore, with red flowers behind me." width="1440" height="648" loading="lazy" decoding="async">
+        <div class="places-story-copy">
+          <p class="places-date">Current home · Since <time datetime="2026-12">December 2026</time></p>
+          <h3>Singapore</h3>
+          <p>A selfie from my new home. I’m a long way from Brazil, but there’s a connection to South America in the greenery here. The <a href="https://www.nparks.gov.sg/publications-resources/articles/our-streetside-companions">rain trees</a> that shade so many of Singapore’s streets are native to the tropical Americas.</p>
+          <p class="places-stop"><strong>If you visit</strong> Follow the <a href="https://sbg.nparks.gov.sg/visit/self-guided-walks/">Rain Forest Trail</a> through six hectares of tropical forest in the Singapore Botanic Gardens.</p>
+        </div>
+      </article>
     </div>
   </fieldset>
+  <dialog class="places-zoom" aria-label="Enlarged photo">
+    <button type="button" autofocus>Close</button>
+  </dialog>
 </section>

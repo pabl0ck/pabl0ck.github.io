@@ -111,8 +111,8 @@ async function render(path, values, stack = []) {
 for (const [page, values] of Object.entries({
   index: {
     title: 'Pablo Barros | Applied Mathematics',
-    description: 'Pablo Barros — optimization, machine learning, and decisions under uncertainty. Explore research, teaching, photos, and updates.',
-    page_styles: ['updates', 'photos', 'places'].map(name => `<link rel="stylesheet" href="assets/css/${name}.css">`).join('\n  '),
+    description: 'Pablo Barros — optimization, machine learning, and decisions under uncertainty. Explore research, teaching, places, and updates.',
+    page_styles: ['updates', 'places'].map(name => `<link rel="stylesheet" href="assets/css/${name}.css">`).join('\n  '),
     explained_current: ''
   },
   research: {title: 'Research, explained | Pablo Barros', description: 'Explore the ideas, applications, and interactive visualizations behind Pablo Barros’s nine research papers in optimization, machine learning, and stochastic programming.', page_styles: '<link rel="stylesheet" href="assets/css/research.css">', explained_current: 'aria-current="page"'}

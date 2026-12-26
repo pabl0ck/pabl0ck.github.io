@@ -2,14 +2,37 @@
 (() => {
   const atlas = document.querySelector('.places-atlas');
   if (!atlas) return;
+  const inputs = [...atlas.querySelectorAll('[name="places-city"]')];
+  for (const link of document.querySelectorAll('a[href="#places"][data-city]')) {
+    const city = inputs.find(input => input.value === link.dataset.city);
+    link.addEventListener('click', () => city?.click());
+  }
+  const zoom = document.querySelector('.places-zoom');
+  zoom.addEventListener('click', () => zoom.close());
+  zoom.addEventListener('close', () => zoom.querySelector('img')?.remove());
+  for (const photo of atlas.querySelectorAll('.places-story img')) {
+    const link = document.createElement('a');
+    link.href = photo.src;
+    link.className = 'places-photo';
+    link.title = 'Open full photo';
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      zoom.prepend(photo.cloneNode());
+      zoom.showModal();
+    });
+    photo.replaceWith(link);
+    link.append(photo);
+  }
   const canvas = atlas.querySelector('.globe-surface');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const inputs = [...atlas.querySelectorAll('[name="places-city"]')];
   const overlay = atlas.querySelector('.globe-markers');
   const radians = Math.PI / 180;
-  const initial = {lat: 17, lon: -28};
-  let view = {...initial};
+  const home = inputs.find(input => input.defaultChecked);
+  const selected = inputs.find(input => input.checked) || home;
+  let view = {lat: Number(selected.dataset.lat), lon: Number(selected.dataset.lon)};
   let frame = 0;
   let flight = null;
   let drag = null;
@@ -24,7 +47,7 @@
     const marker = document.createElement('button');
     marker.className = 'globe-marker';
     marker.type = 'button';
-    const label = input.nextElementSibling.textContent;
+    const label = document.getElementById(input.getAttribute('aria-controls')).querySelector('h3').textContent;
     marker.setAttribute('aria-label', 'Show ' + label);
     const name = document.createElement('span');
     name.textContent = label;
@@ -53,6 +76,56 @@
     return {cols, rows, points};
   }
   const detailed = makeMesh(5), moving = makeMesh(10);
+
+  // At globe scale nearby cities can share a tap target. Spread their buttons
+  // apart in screen space, keeping the selected city at its true location.
+  function positionMarkers(project, size) {
+    const scale = size / canvas.clientWidth;
+    const gap = 34 * scale;
+    const pins = [];
+    for (const {marker, input, point} of cities) {
+      const [x, y, depth] = project(point);
+      marker.hidden = depth < .025;
+      marker.setAttribute('aria-pressed', String(input.checked));
+      if (!marker.hidden) pins.push({marker, fixed: input.checked, x, y, originX: x, originY: y});
+    }
+
+    for (let pass = 0; pass < 8; pass++) {
+      let moved = false;
+      for (let i = 0; i < pins.length; i++) {
+        const a = pins[i];
+        for (let j = i + 1; j < pins.length; j++) {
+          const b = pins[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance >= gap - .1) continue;
+          const shift = (gap - distance) / (a.fixed || b.fixed ? 1 : 2);
+          const moveX = distance ? shift * dx / distance : shift;
+          const moveY = distance ? shift * dy / distance : 0;
+          if (!a.fixed) { a.x -= moveX; a.y -= moveY; }
+          if (!b.fixed) { b.x += moveX; b.y += moveY; }
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+
+    ctx.strokeStyle = '#dcfff0ce';
+    ctx.lineWidth = scale;
+    for (const {marker, x, y, originX, originY} of pins) {
+      if (Math.hypot(x - originX, y - originY) > 6 * scale) {
+        ctx.beginPath();
+        ctx.moveTo(originX, originY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
+      marker.style.left = x / size * 100 + '%';
+      marker.style.top = y / size * 100 + '%';
+      marker.classList.toggle('label-above', pins.some(other =>
+        other.y > y && other.y - y < 48 * scale && Math.abs(other.x - x) < 62 * scale
+      ));
+    }
+  }
 
   function draw() {
     if (!texture.naturalWidth || canvas.hidden) return;
@@ -119,15 +192,8 @@
     const rim=ctx.createRadialGradient(r,r,r*.89,r,r,r);
     rim.addColorStop(0,'rgba(110,201,255,0)'); rim.addColorStop(.94,'rgba(103,184,233,.16)'); rim.addColorStop(1,'rgba(175,228,253,.57)');
     ctx.fillStyle=rim; ctx.fillRect(0,0,size,size);
+    positionMarkers(project, size);
     ctx.restore();
-
-    for (const {marker, input, point} of cities) {
-      const [x, y, z] = project(point);
-      marker.hidden = z < .025;
-      marker.style.left = x / size * 100 + '%';
-      marker.style.top = y / size * 100 + '%';
-      marker.setAttribute('aria-pressed', String(input.checked));
-    }
   }
   function render(time) {
     frame = 0;
@@ -177,7 +243,7 @@
     event.preventDefault();
     const [lat,lon]=deltas[event.key];rotate(view.lat+lat,view.lon+lon);
   });
-  atlas.querySelector('.globe-reset').addEventListener('click',()=>flyTo(initial.lat,initial.lon));
+  atlas.querySelector('.globe-reset').addEventListener('click', () => home.click());
   texture.onload=()=>{
     canvas.hidden=false; overlay.hidden=false;
     atlas.querySelector('.globe-poster').hidden=true;
