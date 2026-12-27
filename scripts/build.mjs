@@ -14,6 +14,7 @@ for (const p of papers) {
   ids.add(p.id);
   if (!demos[p.diagram] && !experimentIds.has(p.diagram)) throw new Error(`Missing diagram for ${p.id}`);
   for (const l of p.links) if (!l.url.startsWith('https://')) throw new Error(`Expected HTTPS source for ${p.id}`);
+  if (p.formalization && !p.formalization.url.startsWith('https://')) throw new Error(`Expected HTTPS formalization url for ${p.id}`);
 }
 const authors = p => p.authors.map(a => a === 'P. Barros' ? `<strong>${escape(a)}</strong>` : escape(a)).join(', ') + '.';
 const links = p => p.links.map(l => `<a href="${escape(l.url)}">${escape(l.label)}</a>`).join(' · ');
@@ -41,12 +42,13 @@ function explainers() {
   return papers.map(p => {
     const expanded = experimentIds.has(p.diagram);
     const initial = expanded ? null : demos[p.diagram].render(demos[p.diagram].value);
+    const formalBadge = p.formalization ? `<a class="paper-formalization" href="${escape(p.formalization.url)}" title="${escape(p.formalization.summary)}">${escape(p.formalization.label)}</a>` : '';
     const overview = `
     <div class="paper-topic">${escape(p.topic)}</div>
     <h2 id="heading-${p.id}">${escape(p.shortTitle)}</h2>
     <p class="paper-full-title">${escape(p.title)}</p>
     <p class="paper-authors">${authors(p)}</p>
-    <div class="paper-status">${escape(p.group === 'In Preparation' ? p.status : p.group === 'Published' ? p.status : 'Preprint · Under review')}</div>`;
+    <div class="paper-badges"><div class="paper-status">${escape(p.group === 'In Preparation' ? p.status : p.group === 'Published' ? p.status : 'Preprint · Under review')}</div>${formalBadge}</div>`;
     const detail = `
     <p class="paper-question">${escape(p.question)}</p>
     <p>${escape(p.idea)}</p>

@@ -50,7 +50,7 @@ Then open `http://localhost:8000`. There are no third-party JavaScript dependenc
 
 ## Editing a paper
 
-Each object in `content/papers.json` supplies both its homepage entry and its explanation page. Update `status` for submission dates; add a `links` entry with a `label` and HTTPS `url` for a new preprint. Keep the `id` stable because it is also the public URL fragment (for example, `research.html#flexgrad`).
+Each object in `content/papers.json` supplies both its homepage entry and its explanation page. Update `status` for submission dates; add a `links` entry with a `label` and HTTPS `url` for a new preprint or formalization; optionally add a `formalization` object (`label`, HTTPS `url`, `summary`) to display a verification badge on `research.html`. Keep the `id` stable because it is also the public URL fragment (for example, `research.html#flexgrad`).
 
 The `question`, `idea`, `result`, and `application` fields are plain text, escaped by the builder. The `diagram` field chooses a renderer from `assets/js/diagrams.mjs`.
 

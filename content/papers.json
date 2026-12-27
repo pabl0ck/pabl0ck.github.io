@@ -5,7 +5,15 @@
     "authors": ["P. Barros", "V. Guigues", "R. Behling", "L.-R. Santos"],
     "group": "Published",
     "status": "Mathematics of Computation",
-    "links": [{"label": "doi.org/10.1090/mcom/4267", "url": "https://doi.org/10.1090/mcom/4267"}],
+    "links": [
+      {"label": "doi.org/10.1090/mcom/4267", "url": "https://doi.org/10.1090/mcom/4267"},
+      {"label": "Lean 4", "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/Halpern"}
+    ],
+    "formalization": {
+      "label": "Lean 4 verified",
+      "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/Halpern",
+      "summary": "Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)"
+    },
     "category": "geometry",
     "topic": "Best approximation",
     "shortTitle": "Finding the closest feasible point",
@@ -25,7 +33,15 @@
     "authors": ["P. Barros", "R. Behling", "V. Guigues", "L.-R. Santos"],
     "group": "Under Review",
     "status": "Best Poster Award, CariOPT 2025",
-    "links": [{"label": "arXiv:2505.17258", "url": "https://arxiv.org/abs/2505.17258"}],
+    "links": [
+      {"label": "arXiv:2505.17258", "url": "https://arxiv.org/abs/2505.17258"},
+      {"label": "Lean 4", "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/PCRM"}
+    ],
+    "formalization": {
+      "label": "Lean 4 verified",
+      "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/PCRM",
+      "summary": "Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)"
+    },
     "category": "geometry",
     "topic": "Parallel affine feasibility",
     "shortTitle": "Letting geometry combine parallel work",
@@ -65,7 +81,15 @@
     "authors": ["P. Barros"],
     "group": "Under Review",
     "status": "",
-    "links": [{"label": "arXiv:2512.05324", "url": "https://arxiv.org/abs/2512.05324"}],
+    "links": [
+      {"label": "arXiv:2512.05324", "url": "https://arxiv.org/abs/2512.05324"},
+      {"label": "Lean 4", "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/ecCRM"}
+    ],
+    "formalization": {
+      "label": "Lean 4 verified",
+      "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/ecCRM",
+      "summary": "Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)"
+    },
     "category": "geometry",
     "topic": "Two-set feasibility · ecCRM",
     "shortTitle": "Designing a better launch point",

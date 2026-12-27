@@ -167,7 +167,13 @@
 .paper-full-title { font-size: 1rem; line-height: 1.65; color: #c8d2e5; margin-bottom: 8px; }
 .paper-authors { font-size: .875rem; color: #9fafc7; line-height: 1.7; }
 .paper-authors strong { font-weight: 600; color: #dfe7f6; }
-.paper-status { display: inline-block; margin-top: 14px; font-size: .8125rem; color: #e3c57e; border: 1px solid #826d3c66; background: #e2b6570a; padding: 4px 9px; border-radius: 6px; }
+.paper-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.paper-status { display: inline-block; font-size: .8125rem; color: #e3c57e; border: 1px solid #826d3c66; background: #e2b6570a; padding: 4px 9px; border-radius: 6px; }
+.paper-formalization { display: inline-flex; align-items: center; gap: 5px; font: 500 .78rem/1.4 var(--mono, 'JetBrains Mono', monospace); color: var(--research-accent); border: 1px solid #9be6d455; background: #9be6d410; padding: 4px 9px; border-radius: 6px; text-decoration: none; transition: background .18s, border-color .18s, color .18s; }
+.paper-formalization::before { content: '✓'; font-size: .85em; }
+.paper-formalization::after { content: '↗'; font-size: .85em; opacity: .8; }
+.paper-formalization:hover, .paper-formalization:focus-visible { background: #9be6d422; border-color: var(--research-accent); color: #d8fff5; }
+.paper-formalization:focus-visible { outline: 2px solid var(--research-accent); outline-offset: 3px; }
 .paper-question { padding-top: 25px; margin-top: 25px; margin-bottom: 14px; border-top: 1px solid #34405a; color: #edf1fc; font-size: 1.125rem; line-height: 1.65; font-weight: 500; }
 .paper-copy > p:not([class]), .paper-result p, .paper-application p { color: var(--muted); font-size: 1rem; line-height: 1.85; }
 .paper-result { margin-top: 24px; padding-left: 17px; border-left: 2px solid #8b75be; }
