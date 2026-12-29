@@ -3,10 +3,40 @@
   const atlas = document.querySelector('.places-atlas');
   if (!atlas) return;
   const inputs = [...atlas.querySelectorAll('[name="places-city"]')];
-  for (const link of document.querySelectorAll('a[href="#places"][data-city]')) {
-    const city = inputs.find(input => input.value === link.dataset.city);
-    link.addEventListener('click', () => city?.click());
+  const legacyCities = {
+    'photo-mit': 'cambridge',
+    'photo-cariopt': 'rio',
+    'photo-imc': 'blagoevgrad'
+  };
+  function cityFromHash(hash) {
+    const id = decodeURIComponent(hash.replace(/^#/, ''));
+    const value = legacyCities[id] || (id.startsWith('places-') ? id.slice(7) : null);
+    return value ? inputs.find(input => input.value === value) : null;
   }
+  let onCitySelect = () => {};
+  function selectCity(input, updateHash = false) {
+    input.checked = true;
+    onCitySelect(input);
+    if (updateHash) {
+      const targetHash = '#places-' + input.value;
+      if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
+    }
+  }
+  const initialHashCity = cityFromHash(location.hash);
+  if (initialHashCity) initialHashCity.checked = true;
+  for (const input of inputs) {
+    input.addEventListener('click', () => selectCity(input, true));
+  }
+  for (const link of document.querySelectorAll('a[data-city]')) {
+    const city = inputs.find(input => input.value === link.dataset.city);
+    link.addEventListener('click', () => { if (city) selectCity(city); });
+  }
+  window.addEventListener('hashchange', () => {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    const city = cityFromHash(location.hash);
+    if (city) selectCity(city);
+    if (city || id === 'photos') document.getElementById('places')?.scrollIntoView({block: 'start'});
+  });
   const zoom = document.querySelector('.places-zoom');
   zoom.addEventListener('click', () => zoom.close());
   zoom.addEventListener('close', () => zoom.querySelector('img')?.remove());
@@ -54,15 +84,10 @@
     marker.append(name);
     overlay.append(marker);
     const lat = Number(input.dataset.lat), lon = Number(input.dataset.lon);
-    function select() {
-      input.checked = true;
-      flyTo(lat, lon);
-    }
-    marker.addEventListener('click', select);
-    // Clicking an already selected city recenters it after a manual rotation.
-    input.addEventListener('click', select);
+    marker.addEventListener('click', () => selectCity(input, true));
     return {marker, input, point: vector(lat, lon)};
   });
+  onCitySelect = input => flyTo(Number(input.dataset.lat), Number(input.dataset.lon));
 
   // Shared mesh vertices keep coastlines continuous across neighboring texture patches.
   function makeMesh(step) {

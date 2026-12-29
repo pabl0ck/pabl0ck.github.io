@@ -4,6 +4,8 @@
   border-radius: var(--radius); background: #101b29;
 }
 .places-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.places-anchor { display: block; height: 0; scroll-margin-top: 84px; }
+.places-story { scroll-margin-top: 84px; }
 .globe-panel { min-width: 0; display: flex; flex-direction: column; background: #0b1522; }
 .globe-sky {
   position: relative; isolation: isolate; overflow: hidden; flex: 1; display: grid; place-items: center;

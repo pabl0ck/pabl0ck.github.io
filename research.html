@@ -60,7 +60,7 @@
       <div class="explained-hero-copy">
         <a class="back-link" href="index.html#publications"><span aria-hidden="true">←</span> Publications</a>
         <div class="research-kicker">Research, explained</div>
-        <h1>Structure.<br><span>Algorithms.</span><br>Better decisions.</h1>
+        <h1>The mathematics<br>behind <span>my research.</span></h1>
         <p class="explained-intro">The ideas behind my papers, made visual.</p>
         <p>How do we satisfy thousands of constraints, choose a better learning rate, or plan for an uncertain future? Explore the mathematics, the algorithms, and the problems they can help solve.</p>
         <a class="research-browse" href="#paper-directory">Browse the papers <span aria-hidden="true">↓</span></a>
@@ -143,7 +143,7 @@
     <span class="index-arrow" aria-hidden="true">↓</span>
   </a>
       </nav>
-      <p class="guide-note">The interactive examples illustrate each method. See the linked papers for assumptions and experimental results.</p>
+      <p class="guide-note">These interactive demos are illustrative small-scale experiments, not published paper benchmarks. See the linked papers for full assumptions, proofs, and experimental benchmarks.</p>
     </section>
     <div class="paper-explainers" id="papers">
 <article class="paper-explainer has-playground" id="halpern" data-category="geometry" aria-labelledby="heading-halpern">
@@ -153,7 +153,7 @@
     <h2 id="heading-halpern">Finding the closest feasible point</h2>
     <p class="paper-full-title">New operator designs for Halpern iterations with explicit rates under Hölder error bounds</p>
     <p class="paper-authors"><strong>P. Barros</strong>, V. Guigues, R. Behling, L.-R. Santos.</p>
-    <div class="paper-badges"><div class="paper-status">Mathematics of Computation</div><a class="paper-formalization" href="https://github.com/pabl0ck/lean-formalizations/tree/main/Halpern" title="Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)">Lean 4 verified</a></div></div><div class="paper-detail">
+    <div class="paper-badges"><div class="paper-status">Mathematics of Computation</div><a class="paper-formalization" href="https://github.com/pabl0ck/lean-formalizations#1-halpern-iterations-under-h%C3%B6lder-error-bounds-halpern" title="Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)">Lean 4 verified</a></div></div><div class="paper-detail">
     <p class="paper-question">When many constraints must hold at once, how can we find the feasible solution closest to a given reference point?</p>
     <p>A feasibility method can find a point satisfying every constraint without selecting the closest one. Halpern iteration adds a vanishing pull toward the original reference point. This anchor turns a broad family of projection operators into methods for best approximation.</p>
     <div class="paper-result"><h3>Main result</h3><p>We establish convergence to the metric projection and explicit rates for feasibility and distance to that projection under Hölder error bounds. The geometry of the intersection determines the rates.</p></div>
@@ -174,9 +174,9 @@
     <h2 id="heading-pcrm">Letting geometry combine parallel work</h2>
     <p class="paper-full-title">Parallelizing the circumcentered reflection method</p>
     <p class="paper-authors"><strong>P. Barros</strong>, R. Behling, V. Guigues, L.-R. Santos.</p>
-    <div class="paper-badges"><div class="paper-status">Preprint · Under review</div><a class="paper-formalization" href="https://github.com/pabl0ck/lean-formalizations/tree/main/PCRM" title="Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)">Lean 4 verified</a></div></div><div class="paper-detail">
+    <div class="paper-badges"><div class="paper-status">Preprint · Under review</div><a class="paper-award" href="https://www.vincentguigues.com/awards-and-grants">Best Poster Award, CariOPT 2025</a><a class="paper-formalization" href="https://github.com/pabl0ck/lean-formalizations#2-parallelizing-the-circumcentered-reflection-method-pcrm" title="Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)">Lean 4 verified</a></div></div><div class="paper-detail">
     <p class="paper-question">Can we use several processors to solve affine constraints while preserving the geometry that makes circumcenter methods effective?</p>
-    <p>Reflect the current point across several affine subspaces independently, then combine those reflected points through their circumcenter: the point in their affine hull equally distant from each. The independent reflection work can run in parallel.</p>
+    <p>Reflect the current point across each affine subspace independently, then compute the circumcenter of the original point and all its reflections.</p>
     <div class="paper-result"><h3>Main result</h3><p>For affine subspaces with nonempty intersection, P-CRM converges linearly to the projection of the initial point onto the intersection. Its analysis also compares it with simultaneous projections.</p></div>
     <div class="paper-application"><div class="application-kicker">Where it matters</div><h3>Large linear systems</h3><p>Large systems of linear constraints, including projection onto the solution set of a consistent linear system. Groups of equations can be handled independently before the circumcenter combines their information.</p></div>
     <div class="paper-source-links"><a href="https://arxiv.org/abs/2505.17258">arXiv:2505.17258</a> · <a href="https://github.com/pabl0ck/lean-formalizations/tree/main/PCRM">Lean 4</a></div></div>
@@ -216,12 +216,12 @@
     <h2 id="heading-deep-centralization">Designing a better launch point</h2>
     <p class="paper-full-title">Deep centralization for the circumcentered reflection method</p>
     <p class="paper-authors"><strong>P. Barros</strong>.</p>
-    <div class="paper-badges"><div class="paper-status">Preprint · Under review</div><a class="paper-formalization" href="https://github.com/pabl0ck/lean-formalizations/tree/main/ecCRM" title="Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)">Lean 4 verified</a></div>
+    <div class="paper-badges"><div class="paper-status">Preprint · Under review</div><a class="paper-formalization" href="https://github.com/pabl0ck/lean-formalizations#3-deep-centralization-for-the-circumcentered-reflection-method-eccrm" title="Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)">Lean 4 verified</a></div>
     <p class="paper-question">Can a more carefully chosen centralization step make circumcenter updates more effective?</p>
     <p>ecCRM replaces a fixed centralization rule with an admissible operator T and a parameter α. A deeper operator composes additional projections before the circumcenter step; a varying α gives another way to control the update.</p>
     <div class="paper-result"><h3>Main result</h3><p>The framework preserves global convergence and linear rates under regularity, with superlinearity under additional smooth geometric assumptions. Matrix-completion and ellipsoid experiments demonstrate the practical value of the operator and parameter choices.</p></div>
     <div class="paper-application"><div class="application-kicker">Where it matters</div><h3>Matrix completion</h3><p>Positive-semidefinite matrix completion: recover a matrix that both matches observed entries and satisfies a structural constraint. These are two different sets, so the method can alternate their projections and exploit circumcenter geometry.</p></div>
-    <div class="paper-source-links"><a href="https://arxiv.org/abs/2512.05324">arXiv:2512.05324</a> · <a href="https://github.com/pabl0ck/lean-formalizations/tree/main/ecCRM">Lean 4</a></div>
+    <div class="paper-source-links"><a href="https://arxiv.org/abs/2512.05324">arXiv:2512.05324</a> · <a href="https://github.com/pabl0ck/cfp-bap-lab/tree/eccrm-repro">Code &amp; reproducibility</a> · <a href="https://github.com/pabl0ck/lean-formalizations/tree/main/ecCRM">Lean 4</a></div>
   </div>
   <figure class="paper-visual" data-demo="completion">
 

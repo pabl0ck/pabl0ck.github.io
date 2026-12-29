@@ -169,6 +169,10 @@
 .paper-authors strong { font-weight: 600; color: #dfe7f6; }
 .paper-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
 .paper-status { display: inline-block; font-size: .8125rem; color: #e3c57e; border: 1px solid #826d3c66; background: #e2b6570a; padding: 4px 9px; border-radius: 6px; }
+.paper-award { display: inline-flex; align-items: center; gap: 5px; font-size: .8125rem; color: #f0d48f; border: 1px solid #9d824477; background: #e2b65714; padding: 4px 9px; border-radius: 6px; text-decoration: none; transition: background .18s, border-color .18s, color .18s; }
+.paper-award::after { content: '↗'; font-size: .85em; opacity: .8; }
+.paper-award:hover, .paper-award:focus-visible { background: #e2b65726; border-color: #f0d48f; color: #fff1cc; }
+.paper-award:focus-visible { outline: 2px solid #f0d48f; outline-offset: 3px; }
 .paper-formalization { display: inline-flex; align-items: center; gap: 5px; font: 500 .78rem/1.4 var(--mono, 'JetBrains Mono', monospace); color: var(--research-accent); border: 1px solid #9be6d455; background: #9be6d410; padding: 4px 9px; border-radius: 6px; text-decoration: none; transition: background .18s, border-color .18s, color .18s; }
 .paper-formalization::before { content: '✓'; font-size: .85em; }
 .paper-formalization::after { content: '↗'; font-size: .85em; opacity: .8; }

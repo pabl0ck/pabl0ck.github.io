@@ -11,7 +11,7 @@
     ],
     "formalization": {
       "label": "Lean 4 verified",
-      "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/Halpern",
+      "url": "https://github.com/pabl0ck/lean-formalizations#1-halpern-iterations-under-h%C3%B6lder-error-bounds-halpern",
       "summary": "Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)"
     },
     "category": "geometry",
@@ -37,16 +37,20 @@
       {"label": "arXiv:2505.17258", "url": "https://arxiv.org/abs/2505.17258"},
       {"label": "Lean 4", "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/PCRM"}
     ],
+    "award": {
+      "label": "Best Poster Award, CariOPT 2025",
+      "url": "https://www.vincentguigues.com/awards-and-grants"
+    },
     "formalization": {
       "label": "Lean 4 verified",
-      "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/PCRM",
+      "url": "https://github.com/pabl0ck/lean-formalizations#2-parallelizing-the-circumcentered-reflection-method-pcrm",
       "summary": "Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)"
     },
     "category": "geometry",
     "topic": "Parallel affine feasibility",
     "shortTitle": "Letting geometry combine parallel work",
     "question": "Can we use several processors to solve affine constraints while preserving the geometry that makes circumcenter methods effective?",
-    "idea": "Reflect the current point across several affine subspaces independently, then combine those reflected points through their circumcenter: the point in their affine hull equally distant from each. The independent reflection work can run in parallel.",
+    "idea": "Reflect the current point across each affine subspace independently, then compute the circumcenter of the original point and all its reflections.",
     "result": "For affine subspaces with nonempty intersection, P-CRM converges linearly to the projection of the initial point onto the intersection. Its analysis also compares it with simultaneous projections.",
     "application": "Large systems of linear constraints, including projection onto the solution set of a consistent linear system. Groups of equations can be handled independently before the circumcenter combines their information.",
     "applicationLabel": "Large linear systems",
@@ -83,11 +87,12 @@
     "status": "",
     "links": [
       {"label": "arXiv:2512.05324", "url": "https://arxiv.org/abs/2512.05324"},
+      {"label": "Code & reproducibility", "url": "https://github.com/pabl0ck/cfp-bap-lab/tree/eccrm-repro"},
       {"label": "Lean 4", "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/ecCRM"}
     ],
     "formalization": {
       "label": "Lean 4 verified",
-      "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/ecCRM",
+      "url": "https://github.com/pabl0ck/lean-formalizations#3-deep-centralization-for-the-circumcentered-reflection-method-eccrm",
       "summary": "Machine-checked in Lean 4 + Mathlib (0 sorries, standard axioms only)"
     },
     "category": "geometry",
