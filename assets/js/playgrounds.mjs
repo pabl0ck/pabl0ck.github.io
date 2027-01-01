@@ -29,6 +29,7 @@ export function mountPlaygrounds() {
       one('[data-step-output]').textContent = state.iteration;
       if (drawing) {
         host.dataset.tool = state.mode;
+        one('[data-preset]').value = state.preset;
         for (const button of root.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode));
         for (const button of root.querySelectorAll('[data-action="run"], [data-action="step"]')) button.disabled = !run.target || !state.sets.length;
         one('[data-action="undo"]').disabled = history.length === 0;
@@ -42,7 +43,7 @@ export function mountPlaygrounds() {
       stop(); if (reset) state.iteration = 0;
       run = compute(state); render(); if (drawing) syncEditor();
     }
-    function remember() { history.push({sets: clone(state.sets), start: [...state.start]}); if (history.length > 30) history.shift(); }
+    function remember() { history.push({preset: state.preset, sets: clone(state.sets), start: [...state.start]}); if (history.length > 30) history.shift(); }
     function syncEditor() {
       const select = one('[data-set-select]');
       selected = clamp(selected, 0, Math.max(0, state.sets.length - 1));
@@ -87,7 +88,7 @@ export function mountPlaygrounds() {
       else if (action === 'reset') {stop();state.iteration = 0;render();}
       else if (action === 'undo') {
         const previous = history.pop(); if (!previous) return;
-        state.sets = previous.sets; state.start = previous.start; refresh();
+        state.preset = previous.preset; state.sets = previous.sets; state.start = previous.start; refresh();
       } else if (action === 'clear') {remember();state.sets = [];refresh();}
       else if (action === 'add-disk' || action === 'add-box') {
         if (state.sets.length >= 8) {one('[data-experiment-status]').textContent = 'This playground supports up to eight constraints.';return;}

@@ -69,7 +69,7 @@ function bsddp(sample = 0) {
   return {svg: svg('bsddp', 'Scenario tree and repeated path update', `Sample ${sample + 1}: path ${active}. ${previous >= 0 ? `Previously sampled at visit ${previous + 1}.` : 'This is its first visit.'}`, inner), readout: previous >= 0 ? `Visit ${sample + 1}: ${active} repeats visit ${previous + 1} · stored trial points activate a model update` : `Visit ${sample + 1}: ${active} · first visit stores trial points`};
 }
 function equilibria(drift = 40) {
-  const points = [], targets = [], speed = .025 + drift * .0026, eta = .4;
+  const points = [], targets = [], speed = drift * .0026, eta = .4;
   let x = 0;
   for (let i = 0; i <= 80; i++) {
     const target = 1.35 * Math.sin(speed * i);

@@ -159,9 +159,9 @@ function pcrmScene(state, run) {
 }
 function pcrmMetrics(state, run) {
   const k=state.iteration, series=[{id:'pcrm',name:'P-CRM',color:'#38d9ed',errors:run.pcrm.map(norm)},{id:'map',name:'MAP',color:'#b49aff',errors:run.map.map(norm)}];
-  const x=run.pcrm[k], refs=run.reflections[k];
+  const x=run.pcrm[k], refs=run.reflections[k], next=run.pcrm[k + 1] || circumcenter([x, ...refs]);
   const vector=p=>p.map(v=>v.toFixed(2)).join(', ');
-  return `${legend(series)}${errorChart('pcrm',series,k,'errors','Distance to intersection')}<div class="parallel-lanes"><div><span>Independent reflection</span><strong>Rᵤ(xₖ)</strong><code>(${vector(refs[0])})</code></div><div><span>Independent reflection</span><strong>Rᵥ(xₖ)</strong><code>(${vector(refs[1])})</code></div></div><div class="circumcenter-result"><span>Combine by circumcenter</span><strong>‖xₖ‖ = ${format(norm(x))}</strong></div><p class="experiment-footnote">The numerical trajectories are computed in ℝ³; the display is a rotatable 2D view. The reflection operations are independent. No processor speedup is simulated.</p>`;
+  return `${legend(series)}${errorChart('pcrm',series,k,'errors','Distance to intersection')}<div class="parallel-lanes"><div><span>Independent reflection</span><strong>Rᵤ(xₖ)</strong><code>(${vector(refs[0])})</code></div><div><span>Independent reflection</span><strong>Rᵥ(xₖ)</strong><code>(${vector(refs[1])})</code></div></div><div class="circumcenter-result"><span>Combine by circumcenter (current iterate → next circumcenter)</span><strong>‖xₖ‖ = ${format(norm(x))} · ‖xₖ₊₁‖ = ${format(norm(next))}</strong></div><p class="experiment-footnote">The numerical trajectories are computed in ℝ³; the display is a rotatable 2D view. The reflection operations are independent. No processor speedup is simulated.</p>`;
 }
 const contourCache = new Map();
 function contourLines(id) {

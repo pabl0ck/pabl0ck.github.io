@@ -115,8 +115,15 @@ section[id], figure[id] { scroll-margin-top: 84px; }
 }
 .card h3, .classes-panel h3, .award-item h3 { font-size: 1.07rem; line-height: 1.4; font-weight: 600; letter-spacing: -.02em; }
 .card p, .classes-panel p, .pub-card p { margin-top: 9px; color: var(--muted); font-size: .95rem; }
+.card p a { color: var(--text); text-decoration: underline; text-decoration-color: #6f878a; text-underline-offset: .22em; }
+.card p a:hover, .card p a:focus-visible { color: var(--cyan); text-decoration-color: currentColor; }
 #research .grid { gap: 0; border-block: 1px solid var(--card-border); }
-#research .card { background: none; border: 0; border-radius: 0; }
+#research .card { display: block; background: none; border: 0; border-radius: 0; transition: background .18s; }
+#research .card:hover, #research .card:focus-visible { background: #ffffff07; }
+#research .card h3::after { content: ' ↗'; color: var(--cyan); font-size: .85em; opacity: .75; transition: opacity .18s; }
+#research .card:nth-child(2) h3::after { color: var(--gold); }
+#research .card:nth-child(3) h3::after { color: var(--purple); }
+#research .card:hover h3::after, #research .card:focus-visible h3::after { opacity: 1; }
 #research .card + .card { border-left: 1px solid var(--card-border); }
 #research .icon { color: var(--cyan); font: italic 2.9rem/1.1 var(--display); margin-bottom: 14px; }
 #research .card:nth-child(2) .icon { color: var(--gold); }
@@ -158,8 +165,11 @@ section[id], figure[id] { scroll-margin-top: 84px; }
 .medal::after { content: ' ↗'; }
 .medal:hover, .medal:focus-visible { background: #ffffff0c; border-color: currentColor; }
 .classes-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--cyan); }
+.classes-kicker-gold { color: var(--gold); }
 .classes-symbol { font-size: 1.2em; }
+.classes-contact { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; }
 .class-email { margin-top: 16px; overflow-wrap: anywhere; }
+.classes-contact .class-email { margin-top: 0; flex: none; }
 .teaching-heading { margin: 32px 0 14px; }
 .link-card { display: block; transition: border-color .2s; }
 .link-card:hover { border-color: var(--cyan); }

@@ -7,6 +7,7 @@
     "status": "Mathematics of Computation",
     "links": [
       {"label": "doi.org/10.1090/mcom/4267", "url": "https://doi.org/10.1090/mcom/4267"},
+      {"label": "arXiv:2601.14451", "url": "https://arxiv.org/abs/2601.14451"},
       {"label": "Lean 4", "url": "https://github.com/pabl0ck/lean-formalizations/tree/main/Halpern"}
     ],
     "formalization": {
@@ -126,7 +127,7 @@
     "formula": "sₖ₊₁ = sₖ + gₖ;  xₖ₊₁ = x₀ − D‖sₖ₊₁‖sₖ₊₁ / (Σₜ≤ₖ ‖gₜ‖² + 10⁻¹²)",
     "diagram": "flexgrad",
     "caption": "Choose among three convex objectives, move the starting point, and tune a shared step scale. Both trajectories are computed from their own gradients. Switch between current and averaged objective gaps to inspect progress.",
-    "sourceNote": "Global, non-EMA FlexGrad (Algorithm 1, λₖ = 1), compared with AdaGrad dual averaging. The average view matches the type of output used in the convex convergence analysis."
+    "sourceNote": "Global, non-EMA FlexGrad (Algorithm 1, λₖ = 1), compared with AdaGrad dual averaging. The average view matches the output used in the convex convergence analysis. All three demo objectives include quadratic terms and are therefore not globally Lipschitz on ℝ²; they are illustrative landscapes rather than instances satisfying the global Lipschitz assumption of the stated convergence guarantee."
   },
   {
     "id": "ddp",
