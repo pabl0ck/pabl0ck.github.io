@@ -107,7 +107,7 @@ section[id], figure[id] { scroll-margin-top: 84px; }
 .grid, .experience, .teaching-grid, .link-grid, .classes-panel {
   display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.experience, .teaching-grid, .classes-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.experience, .teaching-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .link-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .card, .classes-offer, .classes-contact {
   padding: clamp(20px, 2.15vw, 32px); border: 1px solid var(--card-border);
@@ -167,9 +167,9 @@ section[id], figure[id] { scroll-margin-top: 84px; }
 .classes-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--cyan); }
 .classes-kicker-gold { color: var(--gold); }
 .classes-symbol { font-size: 1.2em; }
-.classes-contact { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; }
-.class-email { margin-top: 16px; overflow-wrap: anywhere; }
-.classes-contact .class-email { margin-top: 0; flex: none; }
+.classes-contact { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.class-email { margin-top: 16px; max-width: 100%; overflow-wrap: anywhere; }
+.classes-contact .class-email { margin-top: 0; }
 .teaching-heading { margin: 32px 0 14px; }
 .link-card { display: block; transition: border-color .2s; }
 .link-card:hover { border-color: var(--cyan); }
